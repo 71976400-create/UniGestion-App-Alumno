@@ -13,8 +13,8 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
 
-    /** Apunta al backend Node.js conectado a Neon PostgreSQL (emulador -> localhost PC). */
-    private const val BASE_URL = "http://10.0.2.2:3000/"
+    /** Apunta al backend Node.js en Render conectado a Neon PostgreSQL. */
+    private const val BASE_URL = "https://unigestion-api-node-neon-render.onrender.com/"
 
     val gson: Gson = GsonBuilder().create()
 

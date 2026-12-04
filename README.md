@@ -1,19 +1,48 @@
-# UniGestión Perú — App Alumno (`:app_alumno`)
+# UniGestión Perú · App Alumno — Caso 08 (Huancayo)
 
-Aplicación Android (Kotlin + Jetpack Compose Material 3) del **Caso 08: Educación Superior (Huancayo)**.
+Aplicación Android nativa desarrollada en **Kotlin + Jetpack Compose + Material 3 + Room + Retrofit + Cloud Firestore** bajo arquitectura **MVVM estricta con Offline-First**, conectada a `backend_unigestion` (**Node.js + Neon PostgreSQL**) y al núcleo **Banco Andino**.
 
-## Arquitectura
-- **MVVM + Offline-First**: `ui/screens/` → `viewmodel/` → `data/repository/` → `data/local/` (Room) + `data/remote/` (Retrofit + Cloud Firestore) + `worker/` (`SyncWorker`).
-- **Sincronización idempotente**: toda operación offline (`MATRICULA`, `ASISTENCIA`, `JUSTIFICACION`, `PENSION`) genera un `uuidOperacion` único.
+---
 
-## Funcionalidades Clave
-- **Inicio y Resumen Académico**: créditos matriculados, estado de matrícula y alertas al 10 % y 15 % de inasistencias.
-- **Catálogo y Matrícula (RF-A07 / RF-A08)**: 30 cursos con filtros por facultad, ciclo y modalidad; bloqueo automático ante pensiones `VENCIDA` (RN-05).
-- **Control de Asistencia QR + GPS (RN-01 / RN-03)**: QR rotativo cada 30 s y geocerca `< 100 m`; semáforo de inasistencias (Verde `<10 %`, Ámbar `10–20 %`, Rojo `>20 %`).
-- **Justificaciones**: carga de evidencia (foto/PDF) con descuento automático al aprobarse (RN-02).
-- **Pensiones**: pago QR y código de recaudación confirmado por Banco Andino (RN-04).
+## Funcionalidades Completas (`:app_alumno`)
 
-## Cómo ejecutar
-1. Abrir `UniGestion-Peru` en Android Studio.
-2. Colocar `google-services.json` en `app_alumno/` (excluido de Git por `.gitignore` y `.aiexclude`).
-3. Ejecutar `:app_alumno` en emulador o dispositivo (`alumno@uni.pe` / `alumno123`).
+- **Autenticación y Registro (`LoginScreen.kt` + `AuthRepository.kt`)**: Inicio de sesión por rol (`alumno@uni.pe` / `alumno123`) y registro con hash **SHA-256** (`HashUtil.kt`) persistido en Room.
+- **Catálogo de 30 Cursos y Matrícula (`CursosScreen.kt` + `AcademicoRepository.kt`)**: Filtros reactivos por facultad, ciclo y modalidad (`RF-A08`), validación de vacantes y bloqueo automático ante pensiones `VENCIDA` (`RN-05` / `RF-A07`).
+- **Control de Asistencia QR 30 s + GPS (`AsistenciaScreen.kt` + `QRScannerView`)**: Selección dinámica de sesiones activas de todos los cursos matriculados, verificación de código QR rotativo de **30 segundos** (`RN-03`), geocerca GPS `< 100 m` (`RF-A01`) y soporte Offline-First con `UUID` (`RF-A02`).
+- **Semáforo de Inasistencias (`ResumenInasistencia`)**: Cálculo reactivo en Room con alertas preventivas al **10 %** y **15 %**, límite de desaprobación al **20 %** (`RN-01`) y faltas restantes.
+- **Justificaciones con Evidencia (`AsistenciaScreen.kt`)**: Carga de foto o PDF mediante `ActivityResultContracts.GetContent`, descontando faltas aprobadas del porcentaje (`RN-02`).
+- **Pensiones y Banco Andino (`PensionesScreen.kt`)**: Pago con QR o código de recaudación; el estado cambia a `PAGADA` únicamente tras confirmación bancaria (`RN-04`).
+
+---
+
+## Arquitectura MVVM + Offline-First
+
+```mermaid
+flowchart LR
+    UI["Jetpack Compose UI\n(AsistenciaScreen, CursosScreen)"] -->|Eventos| VM["ViewModels\n(AcademicoViewModel)"]
+    VM -->|StateFlow| UI
+    VM -->|Corrutinas| REPO["Repositories\n(AcademicoRepository, SyncRepository)"]
+    REPO -->|Offline-First| ROOM[("Room SQLite Local\nAppDatabase + OperacionPendiente")]
+    REPO -->|HTTPS JSON / UUID| API["API Node (Render)\nbackend_unigestion -> Neon"]
+    REPO -->|Tiempo Real| FS[("Cloud Firestore\nunigestion-peru-a2c3c")]
+    ROOM -->|SyncWorker| API
+```
+
+---
+
+## Capturas
+
+![App Alumno Preview](docs/capturas/app_alumno_preview.svg)
+
+---
+
+## Cómo ejecutarlo (sin claves en el repositorio)
+
+1. Clonar el repositorio y abrir la carpeta raíz en **Android Studio**.
+2. Colocar tu archivo `google-services.json` dentro de `app_alumno/` *(excluido por `.gitignore` y `.aiexclude`)*.
+3. Configurar `BASE_URL` en `app_alumno/.../data/remote/RetrofitClient.kt` (`http://10.0.2.2:3000/` en emulador o URL de Render).
+4. Ejecutar pruebas unitarias y compilar:
+
+```bash
+./gradlew :app_alumno:testDebugUnitTest :app_alumno:assembleDebug
+```

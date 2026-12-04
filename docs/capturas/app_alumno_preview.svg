@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <rect width="960" height="440" rx="18" fill="#070d18"/>
+  <text x="28" y="34" fill="#22ff88" font-family="monospace" font-size="14" font-weight="bold">UNIGESTIÓN PERÚ · APP ALUMNO (:app_alumno) — MATRÍCULA, QR 30s + GPS Y PENSIONES</text>
+  <!-- Phone 1 -->
+  <rect x="28" y="54" width="280" height="360" rx="22" fill="#0f172a" stroke="#8b5cf6" stroke-width="2.5"/>
+  <text x="48" y="88" fill="#b197fc" font-family="sans-serif" font-size="16" font-weight="bold">Catálogo y Matrícula</text>
+  <text x="48" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11">30 cursos · Filtros Facultad / Ciclo</text>
+  <rect x="46" y="124" width="244" height="62" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="58" y="146" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="bold">C1 · Apps Móviles</text>
+  <text x="58" y="164" fill="#94a3b8" font-family="sans-serif" font-size="10">Lab 402 · 8 cupos libres</text>
+  <rect x="46" y="198" width="244" height="58" rx="10" fill="#3b0764" stroke="#ef4444"/>
+  <text x="58" y="222" fill="#fca5a5" font-family="sans-serif" font-size="11" font-weight="bold">RN-05 Bloqueo por Deuda</text>
+  <text x="58" y="240" fill="#fecaca" font-family="sans-serif" font-size="10">1 pensión vencida · Paga para habilitar</text>
+  <rect x="46" y="354" width="244" height="38" rx="10" fill="#8b5cf6"/>
+  <text x="168" y="378" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="bold">Matricularme (Offline-First)</text>
+
+  <!-- Phone 2 -->
+  <rect x="340" y="54" width="280" height="360" rx="22" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+  <text x="360" y="88" fill="#34d399" font-family="sans-serif" font-size="16" font-weight="bold">Asistencia QR 30s + GPS</text>
+  <text x="360" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11">RN-01 / RN-03 · Geocerca &lt; 100 m</text>
+  <rect x="415" y="126" width="130" height="130" rx="12" fill="#ffffff"/>
+  <rect x="430" y="141" width="28" height="28" fill="#0f172a"/>
+  <rect x="502" y="141" width="28" height="28" fill="#0f172a"/>
+  <rect x="430" y="213" width="28" height="28" fill="#0f172a"/>
+  <rect x="470" y="175" width="22" height="22" fill="#8b5cf6"/>
+  <rect x="360" y="272" width="240" height="44" rx="10" fill="#064e3b" stroke="#10b981"/>
+  <text x="372" y="292" fill="#6ee7b7" font-family="monospace" font-size="10" font-weight="bold">PRESENTE · En aula (~0 m)</text>
+  <text x="372" y="308" fill="#a7f3d0" font-family="monospace" font-size="10">Token vigente 24s · UUID idempotente</text>
+  <rect x="360" y="354" width="240" height="38" rx="10" fill="#10b981"/>
+  <text x="480" y="378" text-anchor="middle" fill="#022c22" font-family="sans-serif" font-size="12" font-weight="bold">Confirmar Asistencia</text>
+
+  <!-- Phone 3 -->
+  <rect x="652" y="54" width="280" height="360" rx="22" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="672" y="88" fill="#fbbf24" font-family="sans-serif" font-size="16" font-weight="bold">Semáforo y Banco Andino</text>
+  <text x="672" y="108" fill="#94a3b8" font-family="sans-serif" font-size="11">Alertas 10% / 15% · Límite 20%</text>
+  <rect x="672" y="126" width="240" height="54" rx="10" fill="#1e293b" stroke="#10b981"/>
+  <text x="684" y="148" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="bold">Base de Datos Avanzada</text>
+  <text x="684" y="166" fill="#34d399" font-family="monospace" font-size="11">0% faltas · VERDE (Normal)</text>
+  <rect x="672" y="192" width="240" height="54" rx="10" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="684" y="214" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="bold">Apps Móviles</text>
+  <text x="684" y="232" fill="#fbbf24" font-family="monospace" font-size="11">12.5% faltas · ÁMBAR (1 falta)</text>
+  <rect x="672" y="260" width="240" height="62" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="684" y="282" fill="#38bdf8" font-family="sans-serif" font-size="11" font-weight="bold">Pensión 2026-02 · S/ 450.00</text>
+  <text x="684" y="302" fill="#6ee7b7" font-family="monospace" font-size="10">PAGADA · Op. AND-503219</text>
+  <rect x="672" y="354" width="240" height="38" rx="10" fill="#f59e0b"/>
+  <text x="792" y="378" text-anchor="middle" fill="#1e293b" font-family="sans-serif" font-size="12" font-weight="bold">Pagar con QR Banco Andino</text>
+</svg>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Ondas de pulso tecnológico (Señal QR / Geofence) -->
+    <path
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M34,80 C46,88 62,88 74,80" />
+    <path
+        android:strokeColor="#8B5CF6"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M42,87 C49,92 59,92 66,87" />
+
+    <!-- Base del birrete -->
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M36,50 L36,63 C36,73 72,73 72,63 L72,50 C68,54 61,57 54,58 C47,57 40,54 36,50 Z" />
+
+    <!-- Rombo superior del birrete universitario (Violeta Institucional) -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:strokeColor="#6D28D9"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M54,28 L84,43 L54,58 L24,43 Z" />
+
+    <!-- Botón central del birrete -->
+    <path
+        android:fillColor="#EDE9FE"
+        android:pathData="M54,41 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+
+    <!-- Borla lateral y caída en verde esmeralda -->
+    <path
+        android:strokeColor="#10B981"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M80,44 L80,67" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M80,71 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>
